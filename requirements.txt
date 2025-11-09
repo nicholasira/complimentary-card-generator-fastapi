@@ -1,0 +1,7 @@
+fastapi==0.121.1
+httpx==0.28.1
+itsdangerous==2.2.0
+psycopg2-binary==2.9.11
+pydantic_settings==2.11.0
+sqlmodel==0.0.27
+uvicorn==0.38.0
