@@ -1,11 +1,8 @@
 from sqlmodel import SQLModel, create_engine, Session
-import os
-
-# Database configuration
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:postgres@db:5432/fastapi_app")
+from config import settings
 
 # Create Engine
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(settings.DATABASE_URL, echo=True)
 
 def create_db_and_tables():
     """Create database tables based on the defined models."""

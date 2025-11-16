@@ -6,13 +6,15 @@ class Settings(BaseSettings):
     ALGORITHM: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int
     FRONTEND_URL: str
+    BACKEND_URL: str
     GOOGLE_CLIENT_ID: str
     GOOGLE_CLIENT_SECRET: str
+    GOOGLE_REDIRECT_URI: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
+        env_ignore_empty=True,
+        case_sensitive=False,
     )
 
-settings = Settings()
+settings = Settings() # type: ignore[call-arg]
