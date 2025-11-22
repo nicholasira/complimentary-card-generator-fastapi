@@ -75,7 +75,8 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], sessio
 async def auth_google(request: Request):
     if oauth.google is None:
         raise HTTPException(status_code=500, detail="OAuth client not initialized")
-    return await oauth.google.authorize_redirect(request, settings.GOOGLE_REDIRECT_URI)
+    redirect_uri = request.url_for("google_callback")
+    return await oauth.google.authorize_redirect(request, redirect_uri)
 
 @router.get("/callback")
 async def google_callback(request: Request, session: Annotated[Session, Depends(get_session)]):

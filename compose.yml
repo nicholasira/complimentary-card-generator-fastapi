@@ -16,7 +16,6 @@ services:
       - BACKEND_URL=${BACKEND_URL} # New
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
-      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI} # New
     volumes:
       - .:/app
     env_file:
